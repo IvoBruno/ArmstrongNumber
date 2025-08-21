@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <math.h>
 
 int quantDigit(int num){
     int digit = 1;
@@ -33,8 +32,8 @@ int isolaDigito(int num, int posicao){
 int armstrong(int num){
     int digit = quantDigit(num);
     int soma = 0;
-    for (int i = 1;i < digit;++i){
-        soma += pow(isolaDigito(num, i),digit);
+    for (int i = 1;i <= digit;++i){
+        soma += potencia(isolaDigito(num, i),digit);
     }
     if(soma == num){
         return num;
@@ -51,7 +50,9 @@ int main()
 
     printf("Os numeros de Armstrong no intevalo sao: \n");
     for(int i = 0; i <= max; ++i){
-        if (armstrong(i)) printf("%d ", i);
+        if (armstrong(i)) {
+            printf("%d ", i);
+        }
     }
     return 0;
 }
