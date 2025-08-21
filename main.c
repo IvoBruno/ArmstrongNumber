@@ -13,7 +13,20 @@ int quantDigit(int* num){
     return digit;
 }
 
+int potencia (int* base, int* exp){
+    int resultado = 1;
+    for (int i = 1; i <= *exp; ++i){
+        resultado *= *base;
+    }
+    return resultado;
+}
 
+int isolaDigito(int* num, int* posicao){
+    int digitIsolado = 0;
+    digitIsolado = *num % potencia(10, *posicao);
+    digitIsolado /= potencia(10, *posicao - 1);
+    return digitIsolado;
+}
 
 int armstrong(int num){
     int digit = quantDigit(num);
