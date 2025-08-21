@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <math.h>
 
-int quantDigit(int* num){
+int quantDigit(int num){
     int digit = 1;
-    int valor = *num;
+    int valor = num;
     while(valor > 9){
         valor = valor/10;
         if (valor > 0){
@@ -13,38 +13,41 @@ int quantDigit(int* num){
     return digit;
 }
 
-int potencia (int* base, int* exp){
+int potencia (int base, int exp){
     int resultado = 1;
-    for (int i = 1; i <= *exp; ++i){
-        resultado *= *base;
+    if (exp != 0){
+        for (int i = 1; i <= exp; ++i){
+            resultado *= base;
+        } 
     }
     return resultado;
 }
 
-int isolaDigito(int* num, int* posicao){
+int isolaDigito(int num, int posicao){
     int digitIsolado = 0;
-    digitIsolado = *num % potencia(10, *posicao);
-    digitIsolado /= potencia(10, *posicao - 1);
+    digitIsolado = num % potencia(10, posicao);
+    digitIsolado /= potencia(10, posicao - 1);
     return digitIsolado;
 }
 
 int armstrong(int num){
     int digit = quantDigit(num);
-    int soma = 0, check = -1;
+    int soma = 0;
     for (int i = 1;i < digit;++i){
-        soma += pow(isolaDigit(num, i),digit);
+        soma += pow(isolaDigito(num, i),digit);
     }
     if(soma == num){
-        check = num;
+        return num;
+    } else{
+        return 0;
     }
-    return check;
 }
 
 int main()
 {
     int max;
     printf("Digite o numero maximo a ser testado: \n");
-    scanf("%d", max);
+    scanf("%d", &max);
 
     printf("Os numeros de Armstrong no intevalo sao: \n");
     for(int i = 0; i <= max; ++i){
